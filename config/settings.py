@@ -30,7 +30,6 @@ from django.contrib.messages import constants as message_constants
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-
 def _carregar_env(caminho):
     """Carrega um arquivo .env simples (CHAVE=valor) sem depender de pacotes externos."""
     if not caminho.exists():
@@ -55,18 +54,6 @@ def env_bool(nome, padrao=False):
 
 def env_list(nome, padrao=""):
     return [item.strip() for item in os.environ.get(nome, padrao).split(",") if item.strip()]
-
-
-# --------------------------------------------------------------------------
-# Segurança
-# --------------------------------------------------------------------------
-SECRET_KEY = os.environ.get(
-    "SECRET_KEY",
-    "django-insecure-troque-esta-chave-em-producao-pro-gym",
-)
-DEBUG = env_bool("DEBUG", True)
-ALLOWED_HOSTS = env_list("ALLOWED_HOSTS", "localhost,127.0.0.1")
-CSRF_TRUSTED_ORIGINS = env_list("CSRF_TRUSTED_ORIGINS", "")
 
 # --------------------------------------------------------------------------
 # Aplicações
@@ -113,16 +100,15 @@ WSGI_APPLICATION = "config.wsgi.application"
 # --------------------------------------------------------------------------
 # Banco de dados
 # --------------------------------------------------------------------------
-if os.getenv("DB_ENGINE") == "mysql":  # MariaDB
+if os.getenv("DB_ENGINE") == "postgresql":  # PostgreSQL
     DATABASES = {
         "default": {
-            "ENGINE": "django.db.backends.mysql",
-            "OPTIONS": {"sql_mode": "traditional"},
+            "ENGINE": "django.db.backends.postgresql",
             "NAME": os.getenv("DB_NAME"),
             "USER": os.getenv("DB_USER"),
             "PASSWORD": os.getenv("DB_PASSWORD"),
-            "HOST": "localhost",
-            "PORT": "3306",
+            "HOST": "db",
+            "PORT": "5432",
         }
     }
 else:  # SQLite
