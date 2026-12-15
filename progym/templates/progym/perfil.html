@@ -21,9 +21,9 @@
       <div class="col-md-9">
         <h2 class="pg-card-titulo">Dados pessoais</h2>
         <div class="row">
-          {% for bf in form_usuario %}{% include "progym/crud/_campo.html" %}{% endfor %}
+          {% for bf in form_usuario %}{% include "progym/crud/campo.html" %}{% endfor %}
           {% if form_perfil %}
-            {% for bf in form_perfil %}{% include "progym/crud/_campo.html" %}{% endfor %}
+            {% for bf in form_perfil %}{% include "progym/crud/campo.html" %}{% endfor %}
           {% endif %}
         </div>
       </div>

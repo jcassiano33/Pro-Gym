@@ -148,3 +148,11 @@ dl.pg-dl dd { margin-bottom: .6rem; }
 /* ===== Foco visível ===== */
 a:focus-visible, button:focus-visible { outline: 2px solid var(--pg-azul); outline-offset: 2px; }
 
+/* ===== Modal (AJAX) ===== */
+.modal {
+  --bs-modal-bg: var(--pg-card);
+  --bs-modal-color: var(--pg-texto);
+  --bs-modal-border-color: var(--pg-borda);
+  --bs-modal-header-border-color: var(--pg-borda);
+  --bs-modal-footer-border-color: var(--pg-borda);
+}

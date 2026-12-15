@@ -33,9 +33,9 @@
     {% csrf_token %}
     <h2 class="pg-card-titulo">Responder solicitação</h2>
     <div class="row">
-      {% include "progym/crud/_campo.html" with bf=form_resposta|campo:"decisao" %}
-      {% include "progym/crud/_campo.html" with bf=form_resposta|campo:"novo_treinador" %}
-      {% include "progym/crud/_campo.html" with bf=form_resposta|campo:"resposta" %}
+      {% include "progym/crud/campo.html" with bf=form_resposta|campo:"decisao" %}
+      {% include "progym/crud/campo.html" with bf=form_resposta|campo:"novo_treinador" %}
+      {% include "progym/crud/campo.html" with bf=form_resposta|campo:"resposta" %}
     </div>
     <button type="submit" class="btn pg-btn"><i class="bi bi-check-lg"></i> Confirmar resposta</button>
   </form>

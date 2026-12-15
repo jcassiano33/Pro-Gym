@@ -4,14 +4,16 @@ from django.contrib import messages
 from django.contrib.auth import login as auth_login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.contrib.messages import get_messages
 from django.contrib.messages.views import SuccessMessageMixin
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
 from django.db.models import Avg, Count, Q
-from django.http import HttpResponseRedirect
+from django.http import HttpResponseRedirect, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.cache import patch_vary_headers
 from django.utils.http import urlencode
 from django.views.decorators.http import require_POST
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
@@ -77,6 +79,11 @@ def somente_do_aluno(queryset, user):
     return queryset
 
 
+def eh_ajax(request):
+    """True quando a requisição vem do JavaScript (fetch) e espera um trecho de HTML ou JSON."""
+    return request.headers.get("X-Requested-With") == "XMLHttpRequest"
+
+
 def permissao_requerida(permissao):
     def decorador(view):
         @wraps(view)
@@ -95,6 +102,20 @@ class PermissaoMixin(LoginRequiredMixin, UserPassesTestMixin):
 
     def test_func(self):
         return self.permissao is None or usuario_pode(self.request.user, self.permissao)
+
+    def handle_no_permission(self):
+        # No AJAX não adianta redirecionar para o login: o JS recebe o status e mostra a mensagem.
+        if eh_ajax(self.request):
+            if self.request.user.is_authenticated:
+                return JsonResponse({"mensagem": "Você não tem permissão para esta ação."}, status=403)
+            return JsonResponse({"mensagem": "Sua sessão expirou. Entre novamente."}, status=401)
+        return super().handle_no_permission()
+
+    def dispatch(self, request, *args, **kwargs):
+        resposta = super().dispatch(request, *args, **kwargs)
+        # A mesma URL devolve página inteira (navegador) ou só um trecho (AJAX): o cache precisa distinguir.
+        patch_vary_headers(resposta, ["X-Requested-With"])
+        return resposta
 
 
 class CrudMixin(PermissaoMixin):
@@ -142,6 +163,11 @@ class ListaBase(CrudMixin, ListView):
     campos_busca = []
     select_related = ()
     texto_busca = "Buscar"
+
+    def get_template_names(self):
+        if eh_ajax(self.request):
+            return ["progym/partials/lista_conteudo.html"]
+        return super().get_template_names()
 
     def get_queryset(self):
         queryset = self.escopo(super().get_queryset())
@@ -197,6 +223,24 @@ class FormularioBase(SuccessMessageMixin, CrudMixin):
     def get_success_url(self):
         return reverse(f"{self.prefixo}_list")
 
+    def get_template_names(self):
+        if eh_ajax(self.request):
+            return ["progym/partials/form_modal.html"]
+        return super().get_template_names()
+
+    def form_valid(self, form):
+        resposta = super().form_valid(form)  # salva e registra a mensagem de sucesso
+        if eh_ajax(self.request):
+            status = 200 if isinstance(self, UpdateView) else 201
+            return JsonResponse({"ok": True}, status=status)
+        return resposta
+
+    def form_invalid(self, form):
+        resposta = super().form_invalid(form)
+        if eh_ajax(self.request):
+            resposta.status_code = 400  # o JS recebe o formulário de volta, já com os erros
+        return resposta
+
     def get_fieldsets(self, form):
         if self.fieldsets:
             return [
@@ -239,11 +283,27 @@ class ExcluirBase(CrudMixin, DeleteView):
         contexto["aviso"] = self.aviso
         return contexto
 
+    def get_template_names(self):
+        if eh_ajax(self.request):
+            return ["progym/partials/excluir_modal.html"]
+        return super().get_template_names()
+
+    def resposta_ajax(self, resposta):
+        """Se o pedido veio por AJAX responde JSON; senão mantém o redirecionamento normal."""
+        if eh_ajax(self.request):
+            return JsonResponse({"ok": True})
+        return resposta
+
     def form_valid(self, form):
         nome = str(self.object)
         resposta = super().form_valid(form)
         messages.success(self.request, f'{self.singular.capitalize()} "{nome}" excluído(a) com sucesso.')
-        return resposta
+        return self.resposta_ajax(resposta)
+
+
+def ajax_mensagens(request):
+    """Devolve só o HTML das mensagens do Django, para o JS atualizar a tela depois de uma ação AJAX."""
+    return render(request, "progym/partials/mensagens.html", {"messages": get_messages(request)})
 
 
 def _nota_media(treinador):
@@ -474,7 +534,7 @@ class AlunoExcluir(AlunoBase, ExcluirBase):
         nome = str(self.object)
         self.object.user.delete()  # remove o usuário e, em cascata, o perfil e os dados do aluno
         messages.success(self.request, f'Aluno "{nome}" excluído com sucesso.')
-        return HttpResponseRedirect(self.get_success_url())
+        return self.resposta_ajax(HttpResponseRedirect(self.get_success_url()))
 
 # ===========================================================================
 # Treinadores
@@ -533,7 +593,7 @@ class TreinadorExcluir(TreinadorBase, ExcluirBase):
         nome = str(self.object)
         self.object.user.delete()
         messages.success(self.request, f'Treinador "{nome}" excluído com sucesso.')
-        return HttpResponseRedirect(self.get_success_url())
+        return self.resposta_ajax(HttpResponseRedirect(self.get_success_url()))
 
 # ===========================================================================
 # Academias

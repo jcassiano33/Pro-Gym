@@ -17,7 +17,7 @@
       {% if titulo %}<h2 class="pg-card-titulo">{{ titulo }}</h2>{% endif %}
       <div class="row">
         {% for nome in nomes %}
-          {% include "progym/crud/_campo.html" with bf=form|campo:nome %}
+          {% include "progym/crud/campo.html" with bf=form|campo:nome %}
         {% endfor %}
       </div>
     </div>

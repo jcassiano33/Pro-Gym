@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual do usuário | Pro Gym</title>
+<meta name="description" content="Como usar o Pro Gym: guia para alunos, treinadores e administradores.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f7fb;--surface:#fff;--ink:#1c2536;--muted:#4f5b72;--line:#d8deea;--accent:#2257c4;--accent-soft:#e6eefc;--menu-bg:#1f2a3d;--menu-ink:#fff;--menu-soft:#cfd6e2;--menu-line:#52607a;--warn-bg:#fff4dc;--warn-line:#d9a21b;--r:8px}
+@media (prefers-color-scheme:dark){:root{--bg:#1f2a3d;--surface:#2a3548;--ink:#fff;--muted:#cfd6e2;--line:#52607a;--accent:#8db4ff;--accent-soft:#33415a;--menu-bg:#161e2d;--warn-bg:#3d3520;--warn-line:#d9a21b}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--surface);padding:.5rem 1rem;z-index:9}
+.layout{display:grid;grid-template-columns:17rem minmax(0,1fr);max-width:80rem;margin:0 auto}
+nav.toc{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:1.5rem 1rem 2rem 1.5rem;font-size:.94rem}
+nav.toc .brand{font-weight:600;font-size:1.15rem;margin:0 0 1rem;display:block;color:var(--ink);text-decoration:none}
+nav.toc h2{font-size:.95rem;margin:1.2rem 0 .3rem;color:var(--muted);font-weight:600}
+nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc a{display:block;padding:.2rem .6rem;border-left:3px solid transparent;color:var(--ink);text-decoration:none;border-radius:0 4px 4px 0}
+nav.toc a:hover{background:var(--accent-soft)}
+nav.toc a[aria-current=true]{border-left-color:var(--accent);background:var(--accent-soft);font-weight:500}
+nav.toc summary{display:none}
+nav.toc summary:hover{color:var(--accent)}
+main{padding:2rem 1.5rem 5rem;max-width:50rem}
+h1{font-size:2.3rem;line-height:1.15;margin:0 0 .6rem;font-weight:600}
+h2{font-size:1.65rem;line-height:1.25;margin:3.2rem 0 .8rem;padding-top:1.2rem;border-top:1px solid var(--line);font-weight:600}
+h3{font-size:1.2rem;margin:2.2rem 0 .5rem;font-weight:600}
+p,ul,ol{margin:.7rem 0}li{margin:.25rem 0}
+.lead{font-size:1.2rem;color:var(--muted);max-width:42rem}
+.perfis{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.8rem;margin:1.6rem 0 2rem}
+.perfis a{display:block;padding:1rem 1.1rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:var(--ink)}
+.perfis a:hover{border-color:var(--accent)}
+.perfis strong{display:block;font-size:1.1rem;color:var(--accent)}
+.perfis span{font-size:.93rem;color:var(--muted)}
+.menu{background:var(--menu-bg);color:var(--menu-ink);border:1px solid var(--menu-line);border-radius:var(--r);padding:1rem 1.2rem;max-width:21rem;font-size:.95rem;margin:1rem 0 1.4rem}
+.menu b{display:block;font-size:.85rem;color:var(--menu-soft);margin:.9rem 0 .2rem;font-weight:500}
+.menu b:first-child{margin-top:0}
+.menu span{display:block;padding:.12rem 0}
+.menu small{display:block;color:var(--menu-soft);margin-top:.9rem;font-size:.8rem}
+.nota,.atencao{border-left:4px solid var(--accent);background:var(--accent-soft);padding:.7rem 1rem;border-radius:0 var(--r) var(--r) 0;margin:1.1rem 0}
+.atencao{border-left-color:var(--warn-line);background:var(--warn-bg)}
+.nota>:first-child,.atencao>:first-child{margin-top:0}.nota>:last-child,.atencao>:last-child{margin-bottom:0}
+.tabela{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-weight:600}
+td.c,th.c{text-align:center}
+kbd,code{font:500 .9em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--accent-soft);padding:.1em .35em;border-radius:4px}
+.tag{font-weight:500;background:var(--accent-soft);padding:.05em .45em;border-radius:4px;white-space:nowrap}
+@media (max-width:60rem){
+ .layout{display:block}
+ nav.toc{position:static;max-height:none;padding:1rem 1rem 0}
+ nav.toc summary{display:block;font-weight:600;cursor:pointer;padding:.5rem 0}
+ main{padding:1rem 1rem 4rem}h1{font-size:1.9rem}
+}
+@media print{nav.toc,.skip{display:none}.layout{display:block}main{max-width:none;padding:0}h2{break-after:avoid}.menu,.nota,.atencao,table{break-inside:avoid}a{color:inherit}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<div class="layout">
+<nav class="toc" aria-label="Índice do manual" id="indice">
+<a class="brand" href="#inicio">Pro Gym</a>
+<details class="toc-wrap" open>
+<summary>Índice do manual</summary>
+<h2>Começando</h2>
+<ul>
+<li><a href="#acessar">Acessar o sistema</a></li>
+<li><a href="#cadastro">Criar sua conta</a></li>
+<li><a href="#entrar">Entrar e sair</a></li>
+<li><a href="#senha">Senha</a></li>
+<li><a href="#menu">Menu e painel inicial</a></li>
+<li><a href="#perfil">Meu perfil</a></li>
+</ul>
+<h2>Sou aluno</h2>
+<ul>
+<li><a href="#aluno-painel">Meu painel</a></li>
+<li><a href="#aluno-treinos">Treinos</a></li>
+<li><a href="#aluno-dieta">Minha dieta</a></li>
+<li><a href="#aluno-avaliacoes">Avaliações físicas</a></li>
+<li><a href="#aluno-matricula">Minha matrícula</a></li>
+<li><a href="#aluno-exercicios">Exercícios</a></li>
+<li><a href="#aluno-treinador">Meu treinador</a></li>
+<li><a href="#aluno-troca">Trocar de treinador</a></li>
+</ul>
+<h2>Sou treinador</h2>
+<ul>
+<li><a href="#treinador-painel">Meu painel</a></li>
+<li><a href="#treinador-alunos">Alunos</a></li>
+<li><a href="#treinador-treinos">Treinos</a></li>
+<li><a href="#treinador-dietas">Dietas</a></li>
+<li><a href="#treinador-avaliacoes">Avaliações físicas</a></li>
+<li><a href="#treinador-exercicios">Exercícios</a></li>
+<li><a href="#treinador-notas">Minhas avaliações</a></li>
+</ul>
+<h2>Sou administrador</h2>
+<ul>
+<li><a href="#admin-painel">Meu painel</a></li>
+<li><a href="#admin-treinadores">Treinadores</a></li>
+<li><a href="#admin-alunos">Alunos</a></li>
+<li><a href="#admin-academias">Academias</a></li>
+<li><a href="#admin-matriculas">Matrículas</a></li>
+<li><a href="#admin-trocas">Trocas de treinador</a></li>
+<li><a href="#admin-notas">Avaliações de treinadores</a></li>
+<li><a href="#admin-django">Administração do Django</a></li>
+</ul>
+<h2>Consulta</h2>
+<ul>
+<li><a href="#quem-faz-o-que">Quem faz o quê</a></li>
+<li><a href="#regras">Regras dos campos</a></li>
+<li><a href="#problemas">Problemas comuns</a></li>
+</ul>
+</details>
+</nav>
+
+<main id="conteudo">
+<section id="inicio">
+<h1>Manual do usuário</h1>
+<p class="lead">O Pro Gym ajuda a academia e seus alunos a trabalharem juntos: treinos, dietas, avaliações físicas e matrículas num só lugar. Escolha o seu perfil para ir direto ao que importa.</p>
+<div class="perfis">
+<a href="#aluno-painel"><strong>Sou aluno</strong><span>Ver treino, dieta, avaliações e matrícula; avaliar ou trocar de treinador.</span></a>
+<a href="#treinador-painel"><strong>Sou treinador</strong><span>Cadastrar alunos, montar treinos e dietas, registrar avaliações.</span></a>
+<a href="#admin-painel"><strong>Sou administrador</strong><span>Gerenciar treinadores, alunos, academias e matrículas.</span></a>
+</div>
+<p>Cada pessoa vê apenas o que o seu perfil permite. Se uma tela não aparece no seu menu, é porque ela não faz parte do seu perfil, e não porque algo quebrou.</p>
+</section>
+
+<section id="comecando">
+<h2 id="acessar">Acessar o sistema</h2>
+<p>Abra no navegador o endereço que a sua academia informou. O sistema funciona em computador, tablet e celular. Para ver os ícones e a fonte corretos, o aparelho precisa de conexão com a internet.</p>
+
+<h2 id="cadastro">Criar sua conta</h2>
+<p>Alunos podem criar a própria conta. Treinadores e administradores são cadastrados pela administração.</p>
+<ol>
+<li>Na tela de login, toque em <strong>Cadastre-se</strong> (“Ainda não tem conta? Cadastre-se.”).</li>
+<li>Em <strong>Acesso</strong>, escolha seu <strong>Usuário</strong> e crie a <strong>Senha</strong>, repetindo-a na confirmação.</li>
+<li>Em <strong>Dados pessoais</strong>, preencha Nome, Sobrenome, E-mail, CPF, Data de nascimento, Telefone e Endereço.</li>
+<li>Toque em <strong>Cadastrar</strong>. Você já entra no sistema automaticamente.</li>
+</ol>
+<div class="nota"><p>Uma conta nova ainda não tem treinador, treino, dieta nem matrícula. A matrícula é feita pela administração da academia. Para ter um treinador, fale com a recepção ou use <a href="#aluno-treinador">Meu treinador</a> para solicitar um.</p></div>
+
+<h2 id="entrar">Entrar e sair</h2>
+<p>Na tela de login, informe seu <strong>Usuário</strong> (não o e-mail) e sua <strong>Senha</strong> e toque em <strong>Entrar</strong>. Para sair, abra o menu ☰ e toque em <strong>Sair</strong>. Contas desativadas pela administração não conseguem entrar.</p>
+
+<h2 id="senha">Senha</h2>
+<h3>Esqueci minha senha</h3>
+<ol>
+<li>Na tela de login, toque em <strong>Esqueceu a senha?</strong></li>
+<li>Informe o e-mail cadastrado. O sistema envia uma mensagem com um link.</li>
+<li>Abra o link e defina a nova senha.</li>
+</ol>
+<p>Se a mensagem não chegar, confira o spam e, depois, peça ajuda à administração: o envio depende de a academia ter configurado o e-mail do sistema.</p>
+<h3>Alterar minha senha</h3>
+<p>Menu ☰ → <strong>Conta</strong> → <strong>Alterar senha</strong>. Informe a senha atual e a nova senha duas vezes. A nova senha precisa seguir as <a href="#regras">regras de senha</a>.</p>
+
+<h2 id="menu">Menu e painel inicial</h2>
+<p>O nome da página inicial é <strong>Início</strong>. Todo o resto fica no menu <kbd>☰</kbd>, no canto superior direito. Ele muda conforme o perfil. Estes são os menus completos:</p>
+<h3>Menu do aluno</h3>
+<div class="menu" aria-label="Menu do aluno">
+<span>Início</span>
+<b>Minha academia</b><span>Treinos</span><span>Minha dieta</span><span>Exercícios</span><span>Avaliações físicas</span><span>Minha matrícula</span><span>Meu treinador</span>
+<b>Acompanhamento</b><span>Academias</span><span>Trocas de treinador</span><span>Minhas avaliações</span>
+<b>Conta</b><span>Meu perfil</span><span>Alterar senha</span><span>Sair</span>
+</div>
+<h3>Menu do treinador</h3>
+<div class="menu" aria-label="Menu do treinador">
+<span>Início</span>
+<b>Treinamento</b><span>Treinos</span><span>Dietas</span><span>Exercícios</span><span>Avaliações físicas</span>
+<b>Gestão</b><span>Alunos</span><span>Academias</span><span>Trocas de treinador</span><span>Avaliações de treinadores</span>
+<b>Conta</b><span>Meu perfil</span><span>Alterar senha</span><span>Sair</span>
+</div>
+<h3>Menu do administrador</h3>
+<div class="menu" aria-label="Menu do administrador">
+<span>Início</span>
+<b>Treinamento</b><span>Treinos</span><span>Dietas</span><span>Exercícios</span><span>Avaliações físicas</span><span>Matrículas</span>
+<b>Gestão</b><span>Alunos</span><span>Treinadores</span><span>Academias</span><span>Trocas de treinador</span><span>Avaliações de treinadores</span>
+<b>Conta</b><span>Meu perfil</span><span>Alterar senha</span><span>Administração</span><span>Sair</span>
+</div>
+
+<h3>Como funcionam as listas</h3>
+<ul>
+<li>As listas mostram <strong>10 registros por página</strong>, com <strong>Anterior</strong> e <strong>Próxima</strong>.</li>
+<li>A caixa de busca no topo filtra a lista; o texto de ajuda diz em quais campos ela procura. <strong>Limpar</strong> remove o filtro.</li>
+<li>Em cada linha, <strong>Ver detalhes</strong> abre o registro. Quem tem permissão também vê <strong>Editar</strong> e <strong>Excluir</strong>.</li>
+<li>O botão no topo da lista, como <strong>Novo(a) aluno</strong>, abre o formulário de cadastro. No formulário, <strong>Salvar</strong> grava e <strong>Cancelar</strong> volta sem gravar.</li>
+<li>Excluir sempre pede confirmação (<strong>Sim, excluir</strong>) e avisa o que será apagado junto. A exclusão não pode ser desfeita.</li>
+</ul>
+
+<h2 id="perfil">Meu perfil</h2>
+<p>Menu ☰ → <strong>Conta</strong> → <strong>Meu perfil</strong>. Você pode alterar Nome, Sobrenome, E-mail, Data de nascimento, Telefone, Endereço, Foto e o texto <strong>Sobre</strong> (até 200 caracteres). Toque em <strong>Salvar alterações</strong>. Administradores editam apenas Nome, Sobrenome e E-mail.</p>
+<p>O nome de usuário e o CPF não podem ser alterados por aqui. Se precisar corrigi-los, peça à administração. O botão <strong>Alterar senha</strong> também está nesta tela.</p>
+</section>
+
+<section id="aluno">
+<h2 id="aluno-painel">Aluno: meu painel</h2>
+<p>A página <strong>Início</strong> reúne o que você mais usa:</p>
+<ul>
+<li><strong>Treino atual</strong>: o treino mais recente, com o treinador. <strong>Começar treino</strong> abre os exercícios.</li>
+<li><strong>Minha Dieta</strong>: a dieta mais recente. <strong>Ver dieta</strong> abre as refeições.</li>
+<li><strong>Minha Matrícula</strong>: plano e validade. <strong>Ver matrícula</strong> abre os detalhes.</li>
+<li><strong>Meu Treinador</strong>: quem acompanha você. <strong>Avaliar / solicitar troca</strong> leva à área do treinador.</li>
+<li><strong>Seu Progresso</strong>: quantidade de treinos, peso e IMC da última avaliação. <strong>Acompanhar meu progresso</strong> abre suas avaliações físicas.</li>
+<li><strong>Acesso rápido</strong>: Avaliação física, Exercícios, Meu perfil e Trocas de treinador.</li>
+</ul>
+<p>Quando algo ainda não existe, o painel avisa: “Você ainda não possui treino cadastrado. Fale com seu treinador.”, “Nenhuma dieta cadastrada ainda.” ou “Nenhuma matrícula ativa no momento. Procure a recepção.”</p>
+
+<h2 id="aluno-treinos">Aluno: treinos</h2>
+<p>Menu ☰ → <strong>Minha academia</strong> → <strong>Treinos</strong>. Você vê somente os seus treinos, com nome, treinador e quantidade de exercícios. Ao abrir um treino, aparecem a descrição e a lista de exercícios com séries, repetições e carga em kg. Quem monta e altera os treinos é o treinador: você apenas consulta.</p>
+
+<h2 id="aluno-dieta">Aluno: minha dieta</h2>
+<p>Menu ☰ → <strong>Minha academia</strong> → <strong>Minha dieta</strong>. Cada dieta tem um objetivo (Emagrecimento, Hipertrofia, Manutenção, Saúde e bem-estar ou Desempenho esportivo) e uma meta diária de calorias, quando o treinador informa. As refeições aparecem na ordem do dia: Café da manhã, Lanche da manhã, Almoço, Lanche da tarde, Jantar e Ceia, com horário, alimentos e calorias. No final, o sistema soma o <strong>Total estimado das refeições</strong>.</p>
+
+<h2 id="aluno-avaliacoes">Aluno: avaliações físicas</h2>
+<p>Menu ☰ → <strong>Minha academia</strong> → <strong>Avaliações físicas</strong>. Cada avaliação traz data, peso, altura, IMC e a classificação do IMC. Ao abrir uma avaliação, você vê também composição corporal (gordura, massa magra, água etc.) e as medidas em centímetros, quando o treinador as registrou. Comparar avaliações de datas diferentes mostra sua evolução.</p>
+<div class="tabela"><table>
+<caption style="text-align:left;padding:.3rem 0;font-weight:500">Classificação do IMC usada pelo sistema</caption>
+<thead><tr><th>IMC</th><th>Classificação</th></tr></thead>
+<tbody><tr><td>menor que 18,5</td><td>Abaixo do peso</td></tr><tr><td>de 18,5 a 24,9</td><td>Peso normal</td></tr><tr><td>de 25 a 29,9</td><td>Sobrepeso</td></tr><tr><td>30 ou mais</td><td>Obesidade</td></tr></tbody>
+</table></div>
+<p>O IMC é calculado automaticamente (peso ÷ altura²). Ele é uma referência geral e não substitui a orientação do seu treinador.</p>
+
+<h2 id="aluno-matricula">Aluno: minha matrícula</h2>
+<p>Menu ☰ → <strong>Minha academia</strong> → <strong>Minha matrícula</strong>. Mostra academia, plano (Mensal, Trimestral, Semestral ou Anual), início, término, valor e a <strong>Situação</strong>: <span class="tag">Ativa</span>, <span class="tag">Vencida</span> (passou da data de término) ou <span class="tag">Inativa</span>. Matrículas são criadas e renovadas pela administração.</p>
+
+<h2 id="aluno-exercicios">Aluno: exercícios</h2>
+<p>Menu ☰ → <strong>Minha academia</strong> → <strong>Exercícios</strong> é o catálogo da academia. Busque por nome ou descrição, ou escolha um grupo muscular em <strong>Todos os grupos</strong> (Peito, Costas, Ombros, Bíceps, Tríceps, Pernas, Glúteos, Abdômen, Cardio ou Outro). Quando houver, o link de <strong>Vídeo</strong> abre uma demonstração em outra aba.</p>
+
+<h2 id="aluno-treinador">Aluno: meu treinador</h2>
+<p>Menu ☰ → <strong>Minha academia</strong> → <strong>Meu treinador</strong>. A tela mostra seu treinador, a nota média dele (em estrelas) e a sua avaliação.</p>
+<h3>Avaliar o treinador</h3>
+<ol>
+<li>Toque em <strong>Avaliar treinador</strong>.</li>
+<li>Escolha a nota: 1 - Ruim, 2 - Regular, 3 - Bom, 4 - Muito bom ou 5 - Excelente.</li>
+<li>Se quiser, escreva um comentário (até 500 caracteres) e salve.</li>
+</ol>
+<p>Você tem uma avaliação por treinador. Para mudar de ideia, use <strong>Alterar minha avaliação</strong>: a anterior é substituída, não duplicada. Se você tiver trocado de treinador, a avaliação do anterior continua registrada. Quem não tem treinador não consegue avaliar.</p>
+<h3>Quem vê a avaliação</h3>
+<p>O treinador vê as avaliações que recebeu e a administração vê todas. O item <strong>Minhas avaliações</strong>, no menu, lista as que você fez.</p>
+
+<h2 id="aluno-troca">Aluno: trocar de treinador</h2>
+<p>Se não tem treinador ou quer trocar, peça pelo sistema:</p>
+<ol>
+<li>Em <strong>Meu treinador</strong>, toque em <strong>Solicitar troca</strong> (ou <strong>Solicitar treinador</strong>, se ainda não tem um). Pelo menu, você também chega a <strong>Trocas de treinador</strong> → <strong>Solicitar troca de treinador</strong>.</li>
+<li>Em <strong>Treinador desejado (opcional)</strong>, escolha alguém ou deixe <strong>Sem preferência</strong>. Seu treinador atual não aparece na lista.</li>
+<li>Escreva o <strong>Motivo da solicitação</strong> (obrigatório, até 500 caracteres) e envie.</li>
+</ol>
+<p>A administração analisa o pedido. Acompanhe em <strong>Trocas de treinador</strong>: a situação muda para <span class="tag">Aprovada</span> ou <span class="tag">Recusada</span>, e a resposta da administração aparece nos detalhes. Se aprovada, o novo treinador passa a ser o seu na hora.</p>
+<div class="atencao"><p>Só pode haver <strong>uma solicitação pendente</strong> por vez. Enquanto a primeira não for respondida, use <strong>Cancelar solicitação</strong> nos detalhes do pedido para fazer outro. O sistema não envia aviso por e-mail: consulte a lista de tempos em tempos.</p></div>
+</section>
+
+<section id="treinador">
+<h2 id="treinador-painel">Treinador: meu painel</h2>
+<p>A página <strong>Início</strong> mostra indicadores clicáveis: <strong>Alunos cadastrados</strong> (todos os alunos do sistema), <strong>Meus treinos</strong>, <strong>Avaliações físicas</strong>, <strong>Exercícios</strong>, <strong>Minhas dietas</strong> e <strong>Minha nota média</strong>. Em <strong>Ações rápidas</strong> ficam os atalhos: Novo aluno, Novo treino, Nova avaliação física, Novo exercício e Nova dieta.</p>
+<p>Você vê e edita apenas os treinos e as dietas que <strong>você mesmo criou</strong>.</p>
+
+<h2 id="treinador-alunos">Treinador: alunos</h2>
+<p>Menu ☰ → <strong>Gestão</strong> → <strong>Alunos</strong>. Busque por nome, usuário, CPF (somente números) ou telefone. Nos detalhes de um aluno, veja os últimos treinos e avaliações e use os atalhos <strong>Novo treino</strong> e <strong>Nova avaliação</strong>.</p>
+<h3>Cadastrar um aluno</h3>
+<ol>
+<li>Toque em <strong>Novo(a) aluno</strong>.</li>
+<li><strong>Acesso</strong>: Usuário, Senha e confirmação. Combine com o aluno como ele receberá a senha e peça que a troque no primeiro acesso.</li>
+<li><strong>Dados pessoais</strong>: Nome, Sobrenome, E-mail, CPF, Data de nascimento, Telefone e Endereço.</li>
+<li><strong>Academia</strong>: o campo <strong>Treinador</strong> já vem com você. Pode mudar ou escolher <strong>Sem treinador</strong>.</li>
+<li><strong>Perfil</strong>: Foto e Sobre (opcionais). Toque em <strong>Salvar</strong>.</li>
+</ol>
+<p>Ao <strong>Editar</strong> um aluno, deixe a senha em branco para mantê-la. Treinadores não excluem alunos: peça à administração.</p>
+
+<h2 id="treinador-treinos">Treinador: treinos</h2>
+<ol>
+<li>Menu ☰ → <strong>Treinamento</strong> → <strong>Treinos</strong> → <strong>Novo(a) treino</strong>.</li>
+<li>Escolha o <strong>Aluno</strong>, dê um <strong>Nome</strong> ao treino (por exemplo, “Treino A”) e, se quiser, uma <strong>Descrição</strong>. O treino é registrado em seu nome. Salve.</li>
+<li>Na tela do treino, toque em <strong>Adicionar exercício</strong>, escolha o <strong>Exercício</strong> e informe <strong>Séries</strong> (1 a 50), <strong>Repetições</strong> (1 a 500) e <strong>Carga (kg)</strong>.</li>
+</ol>
+<p>Cada linha do treino pode ser editada ou excluída. Para alterar o nome, use <strong>Editar</strong>. Excluir um treino apaga também seus exercícios.</p>
+
+<h2 id="treinador-dietas">Treinador: dietas</h2>
+<ol>
+<li>Menu ☰ → <strong>Treinamento</strong> → <strong>Dietas</strong> → <strong>Novo(a) dieta</strong>.</li>
+<li>Informe Aluno, Nome, <strong>Objetivo</strong>, <strong>Meta diária (kcal)</strong> (até 10.000, opcional) e Descrição. Salve.</li>
+<li>Na tela da dieta, toque em <strong>Adicionar refeição</strong>: escolha a <strong>Refeição</strong>, o <strong>Horário</strong> (opcional), os <strong>Alimentos</strong> (um por linha, por exemplo “2 ovos mexidos”) e as <strong>Calorias (kcal)</strong> (até 5.000, opcional).</li>
+</ol>
+<p>As refeições são exibidas na ordem do dia, independentemente da ordem em que foram cadastradas, e o sistema soma o total de calorias.</p>
+
+<h2 id="treinador-avaliacoes">Treinador: avaliações físicas</h2>
+<p>Menu ☰ → <strong>Treinamento</strong> → <strong>Avaliações físicas</strong> → <strong>Novo(a) avaliação física</strong>. O formulário tem três blocos:</p>
+<ul>
+<li><strong>Dados básicos</strong>: Aluno, Data (já vem preenchida com hoje), Peso (kg), Altura (m) e Idade metabólica. Peso e altura são obrigatórios.</li>
+<li><strong>Composição corporal</strong>: gordura (%), massa gorda (kg), massa magra (kg), massa muscular (%) e água corporal (%).</li>
+<li><strong>Medidas (cm)</strong>: pescoço, ombro, peito, cintura, abdômen, quadril, braços, antebraços, coxas e panturrilhas (direito e esquerdo).</li>
+</ul>
+<p>Todos os campos além de peso e altura são opcionais. O IMC não é digitado: o sistema calcula ao salvar. Use altura em metros (1,75, não 175).</p>
+
+<h2 id="treinador-exercicios">Treinador: exercícios</h2>
+<p>Menu ☰ → <strong>Treinamento</strong> → <strong>Exercícios</strong> → <strong>Novo(a) exercício</strong>: Nome, Grupo muscular, Descrição e Vídeo (link). Os exercícios são compartilhados por toda a academia.</p>
+<div class="atencao"><p>Excluir um exercício o remove de <strong>todos os treinos</strong> em que ele aparece. Prefira editar.</p></div>
+
+<h2 id="treinador-notas">Treinador: minhas avaliações</h2>
+<p><strong>Gestão</strong> → <strong>Avaliações de treinadores</strong> lista as notas e os comentários que os alunos deram a você. Sua média aparece no painel em <strong>Minha nota média</strong>. Em <strong>Trocas de treinador</strong> você consulta, apenas para leitura, os pedidos de troca em que você consta como treinador atual.</p>
+</section>
+
+<section id="administrador">
+<h2 id="admin-painel">Administrador: meu painel</h2>
+<p>A página <strong>Início</strong> mostra os totais de <strong>Alunos</strong>, <strong>Treinadores</strong>, <strong>Matrículas ativas</strong>, <strong>Treinos</strong>, <strong>Exercícios</strong>, <strong>Academias</strong>, <strong>Dietas</strong> e <strong>Trocas pendentes</strong>. Cada indicador leva à lista correspondente. Você enxerga todos os dados do sistema.</p>
+
+<h2 id="admin-treinadores">Administrador: treinadores</h2>
+<p><strong>Gestão</strong> → <strong>Treinadores</strong> → <strong>Novo(a) treinador</strong>. O formulário é igual ao do aluno, sem o campo de treinador: Acesso, Dados pessoais e Perfil.</p>
+<div class="atencao"><p>Crie treinadores e alunos sempre por estas telas. Elas criam o usuário e o perfil juntos. Um usuário criado só na <a href="#admin-django">Administração do Django</a> fica sem perfil e não consegue usar as funções do seu tipo.</p></div>
+<p>Excluir um treinador apaga também o usuário dele e os treinos e dietas que ele criou; os alunos dele ficam sem treinador responsável.</p>
+
+<h2 id="admin-alunos">Administrador: alunos</h2>
+<p>Funciona como para o treinador (veja <a href="#treinador-alunos">cadastrar um aluno</a>), com duas diferenças: você escolhe qualquer treinador e é o único perfil que pode <strong>excluir</strong> alunos. A exclusão apaga o acesso do aluno, matrículas, treinos, dietas, avaliações e pedidos de troca.</p>
+
+<h2 id="admin-academias">Administrador: academias</h2>
+<p><strong>Gestão</strong> → <strong>Academias</strong> → <strong>Novo(a) academia</strong>: Nome, Endereço e Telefone com DDD. Excluir uma academia remove as matrículas dela.</p>
+
+<h2 id="admin-matriculas">Administrador: matrículas</h2>
+<p><strong>Treinamento</strong> → <strong>Matrículas</strong> → <strong>Novo(a) matrícula</strong>.</p>
+<ol>
+<li>Escolha o <strong>Aluno</strong> e a <strong>Academia</strong>.</li>
+<li>Escolha o <strong>Plano</strong>: Mensal, Trimestral, Semestral ou Anual.</li>
+<li>Informe <strong>Início</strong> (já vem com a data de hoje), <strong>Término</strong> e <strong>Valor (R$)</strong>.</li>
+<li>Deixe <strong>Ativa</strong> marcada e salve.</li>
+</ol>
+<p>O término não é calculado a partir do plano: informe a data. Ele não pode ser anterior ao início. Quando o término passa, a situação vira <span class="tag">Vencida</span> sozinha. Para encerrar antes do prazo, desmarque <strong>Ativa</strong> (a situação vira <span class="tag">Inativa</span>). Para renovar, cadastre uma nova matrícula.</p>
+
+<h2 id="admin-trocas">Administrador: trocas de treinador</h2>
+<p><strong>Gestão</strong> → <strong>Trocas de treinador</strong>. O indicador <strong>Trocas pendentes</strong> do painel mostra quantos pedidos aguardam. Abra um pedido para ler o motivo e responder:</p>
+<ol>
+<li>Em <strong>Responder solicitação</strong>, escolha a <strong>Decisão</strong>: <strong>Aprovar troca</strong> ou <strong>Recusar solicitação</strong>.</li>
+<li>Para aprovar, escolha o <strong>Novo treinador</strong> (obrigatório). O treinador pedido pelo aluno já vem selecionado, mas você pode trocar.</li>
+<li>Escreva uma <strong>Mensagem para o aluno</strong> (opcional) e toque em <strong>Confirmar resposta</strong>.</li>
+</ol>
+<p>Ao aprovar, o aluno passa imediatamente ao novo treinador. Cada pedido só pode ser respondido uma vez.</p>
+
+<h2 id="admin-notas">Administrador: avaliações de treinadores</h2>
+<p><strong>Gestão</strong> → <strong>Avaliações de treinadores</strong> lista todas as notas dos alunos. Apenas administradores podem excluir uma avaliação, por exemplo, para remover um comentário impróprio.</p>
+
+<h2 id="admin-django">Administrador: administração do Django</h2>
+<p>Menu ☰ → <strong>Conta</strong> → <strong>Administração</strong> abre o painel técnico do Django, onde todos os registros podem ser corrigidos diretamente. Use-o para ajustes pontuais, como desativar uma conta (campo “ativo”) ou corrigir um dado. Para o dia a dia, prefira as telas do sistema, que fazem as validações completas.</p>
+</section>
+
+<section id="consulta">
+<h2 id="quem-faz-o-que">Quem faz o quê</h2>
+<div class="tabela"><table>
+<thead><tr><th>Ação</th><th class="c">Aluno</th><th class="c">Treinador</th><th class="c">Administrador</th></tr></thead>
+<tbody>
+<tr><td>Ver treinos e dietas</td><td class="c">os seus</td><td class="c">os que criou</td><td class="c">todos</td></tr>
+<tr><td>Criar e editar treinos e dietas</td><td class="c">—</td><td class="c">os seus</td><td class="c">todos</td></tr>
+<tr><td>Ver avaliações físicas</td><td class="c">as suas</td><td class="c">todas</td><td class="c">todas</td></tr>
+<tr><td>Registrar avaliações físicas</td><td class="c">—</td><td class="c">✔</td><td class="c">✔</td></tr>
+<tr><td>Ver exercícios</td><td class="c">✔</td><td class="c">✔</td><td class="c">✔</td></tr>
+<tr><td>Cadastrar, editar e excluir exercícios</td><td class="c">—</td><td class="c">✔</td><td class="c">✔</td></tr>
+<tr><td>Ver academias</td><td class="c">✔</td><td class="c">✔</td><td class="c">✔</td></tr>
+<tr><td>Cadastrar, editar e excluir academias</td><td class="c">—</td><td class="c">—</td><td class="c">✔</td></tr>
+<tr><td>Ver matrículas</td><td class="c">as suas</td><td class="c">—</td><td class="c">todas</td></tr>
+<tr><td>Criar, editar e excluir matrículas</td><td class="c">—</td><td class="c">—</td><td class="c">✔</td></tr>
+<tr><td>Ver, cadastrar e editar alunos</td><td class="c">—</td><td class="c">✔</td><td class="c">✔</td></tr>
+<tr><td>Excluir alunos</td><td class="c">—</td><td class="c">—</td><td class="c">✔</td></tr>
+<tr><td>Ver, cadastrar, editar e excluir treinadores</td><td class="c">—</td><td class="c">—</td><td class="c">✔</td></tr>
+<tr><td>Avaliar o treinador</td><td class="c">✔</td><td class="c">—</td><td class="c">—</td></tr>
+<tr><td>Ver avaliações de treinadores</td><td class="c">as que fez</td><td class="c">as que recebeu</td><td class="c">todas</td></tr>
+<tr><td>Excluir avaliações de treinadores</td><td class="c">—</td><td class="c">—</td><td class="c">✔</td></tr>
+<tr><td>Solicitar e cancelar troca de treinador</td><td class="c">✔</td><td class="c">—</td><td class="c">—</td></tr>
+<tr><td>Ver pedidos de troca</td><td class="c">os seus</td><td class="c">em que consta como treinador atual</td><td class="c">todos</td></tr>
+<tr><td>Responder pedidos de troca</td><td class="c">—</td><td class="c">—</td><td class="c">✔</td></tr>
+</tbody></table></div>
+
+<h2 id="regras">Regras dos campos</h2>
+<p>O sistema confere os dados ao salvar e mostra a mensagem de erro junto ao campo.</p>
+<div class="tabela"><table>
+<thead><tr><th>Campo</th><th>Regra</th></tr></thead>
+<tbody>
+<tr><td>Usuário</td><td>Até 150 caracteres: letras, números e @ . + - _ . Não pode repetir um usuário existente (maiúsculas e minúsculas contam como iguais).</td></tr>
+<tr><td>Senha</td><td>Mínimo de 8 caracteres, não pode ser uma senha comum, não pode ser só números e não pode ser parecida com seus dados (usuário, nome, e-mail). As duas digitações precisam ser iguais.</td></tr>
+<tr><td>Nome e sobrenome</td><td>Somente letras, espaços, hífen e apóstrofo.</td></tr>
+<tr><td>CPF</td><td>Com ou sem pontos e traço. Precisa ser um CPF válido e não pode estar cadastrado para outra pessoa.</td></tr>
+<tr><td>Data de nascimento</td><td>Não pode estar no futuro nem antes de 1900.</td></tr>
+<tr><td>Telefone</td><td>Com DDD, de 10 a 13 dígitos. Exemplo: (84) 99999-9999. O sistema formata enquanto você digita.</td></tr>
+<tr><td>Sobre</td><td>Até 200 caracteres.</td></tr>
+<tr><td>Matrícula</td><td>Término não pode ser anterior ao início. Valor não pode ser negativo.</td></tr>
+<tr><td>Avaliação física</td><td>Peso de 20 a 400 kg. Altura de 0,5 a 2,8 m. Percentuais de 0 a 100. Idade metabólica até 150. Medidas não podem ser negativas.</td></tr>
+<tr><td>Exercício do treino</td><td>Séries de 1 a 50. Repetições de 1 a 500. Carga em kg, zero ou mais.</td></tr>
+<tr><td>Dieta e refeição</td><td>Meta diária até 10.000 kcal. Calorias da refeição até 5.000 kcal.</td></tr>
+<tr><td>Avaliação do treinador e pedido de troca</td><td>Nota de 1 a 5. Comentário e motivo com até 500 caracteres.</td></tr>
+</tbody></table></div>
+
+<h2 id="problemas">Problemas comuns</h2>
+<div class="tabela"><table>
+<thead><tr><th>O que aconteceu</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr><td>“Acesso negado”</td><td>Seu perfil não tem permissão para aquela tela. Volte ao início. Se precisa dela, fale com a administração.</td></tr>
+<tr><td>“Página não encontrada”</td><td>O endereço não existe ou o registro foi removido. Volte ao início e navegue pelo menu.</td></tr>
+<tr><td>Não consigo entrar</td><td>Confira se está usando o <strong>usuário</strong> (não o e-mail) e a senha certa. Use <strong>Esqueceu a senha?</strong>. Se continuar, a conta pode estar desativada: fale com a administração.</td></tr>
+<tr><td>“Este nome de usuário já está em uso.”</td><td>Escolha outro usuário.</td></tr>
+<tr><td>“CPF inválido.”</td><td>Confira os 11 dígitos. Se estiverem certos e a mensagem continuar, o CPF pode já estar cadastrado: procure a recepção.</td></tr>
+<tr><td>“As senhas não conferem.”</td><td>Digite a mesma senha nos dois campos.</td></tr>
+<tr><td>Não aparece nenhum treino ou dieta</td><td>Eles são criados pelo treinador. Avise seu treinador, ou solicite um em <a href="#aluno-treinador">Meu treinador</a> se ainda não tiver.</td></tr>
+<tr><td>“Seu usuário ainda não possui os dados de aluno”</td><td>O cadastro está incompleto. Procure a recepção para que a administração refaça o cadastro pelo sistema.</td></tr>
+<tr><td>“Você já possui uma solicitação pendente”</td><td>Aguarde a resposta ou cancele o pedido atual nos detalhes dele.</td></tr>
+<tr><td>Faltam ícones ou a letra parece diferente</td><td>Os ícones e a fonte vêm da internet. Verifique a conexão e recarregue a página.</td></tr>
+<tr><td>Quero corrigir meu CPF ou nome de usuário</td><td>Peça à administração: esses campos não podem ser editados em Meu perfil.</td></tr>
+</tbody></table></div>
+</section>
+</main>
+</div>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav.toc a[href^="#"]')).filter(function(a){return a.getAttribute('href')!=='#inicio'});
+  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  if(!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting&&map[e.target.id]){links.forEach(function(a){a.removeAttribute('aria-current')});map[e.target.id].setAttribute('aria-current','true')}
+  })},{rootMargin:'0px 0px -70% 0px'});
+  Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
+  var det=document.querySelector('.toc-wrap'),mq=window.matchMedia('(max-width:60rem)');
+  function ajusta(){det.open=!mq.matches}
+  ajusta();mq.addEventListener('change',ajusta);
+  det.addEventListener('click',function(e){if(e.target.closest('a')&&mq.matches)det.open=false});
+})();
+</script>
+</body>
+</html>

@@ -12,7 +12,7 @@
   <div class="d-flex justify-content-between align-items-center mb-3">
     <h2 class="pg-secao mb-0">Refeições</h2>
     {% if pode_editar %}
-      <a class="btn btn-sm pg-btn" href="{% url 'refeicao_create' object.pk %}"><i class="bi bi-plus-lg"></i> Adicionar refeição</a>
+      <a class="btn btn-sm pg-btn" href="{% url 'refeicao_create' object.pk %}" data-ajax-modal data-url="{% url 'refeicao_create' object.pk %}"><i class="bi bi-plus-lg"></i> Adicionar refeição</a>
     {% endif %}
   </div>
 
@@ -29,8 +29,8 @@
             {% if r.calorias %}<p class="small mb-2">{{ r.calorias }} kcal</p>{% endif %}
             {% if pode_editar %}
               <div class="text-end mt-auto">
-                <a class="btn btn-sm pg-btn-icon" href="{% url 'refeicao_update' r.pk %}" title="Editar"><i class="bi bi-pencil"></i></a>
-                <a class="btn btn-sm pg-btn-icon perigo" href="{% url 'refeicao_delete' r.pk %}" title="Remover"><i class="bi bi-trash"></i></a>
+                <a class="btn btn-sm pg-btn-icon" href="{% url 'refeicao_update' r.pk %}" data-ajax-modal data-url="{% url 'refeicao_update' r.pk %}" title="Editar"><i class="bi bi-pencil"></i></a>
+                <a class="btn btn-sm pg-btn-icon perigo" href="{% url 'refeicao_delete' r.pk %}" data-ajax-modal data-url="{% url 'refeicao_delete' r.pk %}" title="Remover"><i class="bi bi-trash"></i></a>
               </div>
             {% endif %}
           </div>

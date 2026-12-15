@@ -13,7 +13,7 @@
     <div class="d-flex justify-content-between align-items-center mb-2">
       <h2 class="pg-card-titulo mb-0">Exercícios do treino</h2>
       {% if pode_editar %}
-        <a class="btn btn-sm pg-btn" href="{% url 'registro_create' object.pk %}"><i class="bi bi-plus-lg"></i> Adicionar exercício</a>
+        <a class="btn btn-sm pg-btn" href="{% url 'registro_create' object.pk %}" data-ajax-modal data-url="{% url 'registro_create' object.pk %}"><i class="bi bi-plus-lg"></i> Adicionar exercício</a>
       {% endif %}
     </div>
 
@@ -40,8 +40,8 @@
                 <td>{{ r.carga }}</td>
                 {% if pode_editar %}
                   <td class="text-end text-nowrap">
-                    <a class="btn btn-sm pg-btn-icon" href="{% url 'registro_update' r.pk %}" title="Editar"><i class="bi bi-pencil"></i></a>
-                    <a class="btn btn-sm pg-btn-icon perigo" href="{% url 'registro_delete' r.pk %}" title="Remover"><i class="bi bi-trash"></i></a>
+                    <a class="btn btn-sm pg-btn-icon" href="{% url 'registro_update' r.pk %}" data-ajax-modal data-url="{% url 'registro_update' r.pk %}" title="Editar"><i class="bi bi-pencil"></i></a>
+                    <a class="btn btn-sm pg-btn-icon perigo" href="{% url 'registro_delete' r.pk %}" data-ajax-modal data-url="{% url 'registro_delete' r.pk %}" title="Remover"><i class="bi bi-trash"></i></a>
                   </td>
                 {% endif %}
               </tr>

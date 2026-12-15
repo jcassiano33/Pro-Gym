@@ -18,6 +18,7 @@ def crud(prefixo, rota, lista, criar, detalhe, editar, excluir):
 urlpatterns = [
     path("", views.index, name="index"),
     path("perfil/", views.perfil, name="perfil"),
+    path("ajax/mensagens/", views.ajax_mensagens, name="ajax_mensagens"),
     # ----- autenticação -----
     path(
         "accounts/login/",

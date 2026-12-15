@@ -1,0 +1,28 @@
+{% load progym_tags %}
+<form method="post" action="{{ request.path }}"{% if form.is_multipart %} enctype="multipart/form-data"{% endif %} data-ajax novalidate>
+  {% csrf_token %}
+  <div class="modal-header">
+    <h2 class="modal-title h5">{{ titulo_pagina }}{% if subtitulo %}<small class="d-block pg-texto fw-normal">{{ subtitulo }}</small>{% endif %}</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+  </div>
+
+  <div class="modal-body">
+    {% if form.non_field_errors %}
+      <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    {% for titulo, nomes in fieldsets %}
+      {% if titulo %}<h3 class="h6 pg-card-titulo mb-3">{{ titulo }}</h3>{% endif %}
+      <div class="row">
+        {% for nome in nomes %}
+          {% include "progym/crud/campo.html" with bf=form|campo:nome %}
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="modal-footer">
+    <button type="submit" class="btn pg-btn"><i class="bi bi-check-lg"></i> Salvar</button>
+    <button type="button" class="btn pg-btn pg-btn-sec" data-bs-dismiss="modal">Cancelar</button>
+  </div>
+</form>
