@@ -8,7 +8,7 @@ Orientador: Ari Barreto.
 
 # Pro Gym
 
-[![Instalação limpa](https://github.com/jcassiano33/Pro-Gym/actions/workflows/instalacao-limpa.yml/badge.svg)](https://github.com/jcassiano33/Pro-Gym/actions/workflows/instalacao-limpa.yml)
+[[Instalação limpa](https://github.com/jcassiano33/Pro-Gym/actions/workflows/instalacao-limpa.yml/badge.svg)](https://github.com/jcassiano33/Pro-Gym/actions/workflows/instalacao-limpa.yml)
 
 Sistema web para administrar academias e aproximar alunos e treinadores. Projeto Integrador 2026.
 
