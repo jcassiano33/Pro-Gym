@@ -90,7 +90,7 @@ class NovaSenhaForm(BootstrapFormMixin, SetPasswordForm):
 
 
 # ---------------------------------------------------------------------------
-# Usuário + perfil (Aluno / Treinador): cria/edita o User junto com o perfil
+# Usuário + perfil 
 # ---------------------------------------------------------------------------
 _WIDGETS_PERFIL = {
     "cpf": forms.TextInput(attrs={"data-mask": "cpf", "placeholder": "000.000.000-00"}),
@@ -101,7 +101,6 @@ _WIDGETS_PERFIL = {
 
 
 class UsuarioPerfilForm(BootstrapFormMixin, forms.ModelForm):
-    """Base para Aluno/Treinador: além dos campos do perfil, edita os dados de login."""
 
     tipo_usuario = None  # definido nas subclasses
 
@@ -189,7 +188,6 @@ class UsuarioPerfilForm(BootstrapFormMixin, forms.ModelForm):
 
     @transaction.atomic
     def save(self, commit=True):
-        """Salva usuário e perfil juntos (sempre grava; `commit` é ignorado)."""
         dados = self.cleaned_data
         perfil = super().save(commit=False)
         usuario = perfil.user if perfil.pk else User(tipo=self.tipo_usuario)
@@ -231,9 +229,9 @@ class CadastroForm(AlunoForm):
 
 
 # ---------------------------------------------------------------------------
-# "Meu perfil": o próprio usuário edita seus dados
+# Meu perfil
 # ---------------------------------------------------------------------------
-class MeuUsuarioForm(BootstrapFormMixin, forms.ModelForm):
+class MeuUsuarioForm(BootstrapFormMixin, forms.ModelForm): 
     class Meta:
         model = User
         fields = ["first_name", "last_name", "email"]
@@ -261,9 +259,6 @@ class MeuPerfilTreinadorForm(BootstrapFormMixin, forms.ModelForm):
         widgets = _WIDGETS_PERFIL
 
 
-# ---------------------------------------------------------------------------
-# Demais CRUDs
-# ---------------------------------------------------------------------------
 class AcademiaForm(BootstrapFormMixin, forms.ModelForm):
     class Meta:
         model = Academia
@@ -391,7 +386,6 @@ class SolicitacaoTrocaForm(BootstrapFormMixin, forms.ModelForm):
 
 
 class RespostaTrocaForm(BootstrapFormMixin, forms.Form):
-    """Resposta da administração a uma solicitação de troca."""
 
     DECISOES = (
         ("aprovada", "Aprovar troca"),
