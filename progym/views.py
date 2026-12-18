@@ -303,7 +303,7 @@ class ExcluirBase(CrudMixin, DeleteView):
 
 def ajax_mensagens(request):
     """Devolve só o HTML das mensagens do Django, para o JS atualizar a tela depois de uma ação AJAX."""
-    return render(request, "progym/partials/mensagens.html", {"messages": get_messages(request)})
+    return render(request, "progym/partials/messages.html", {"messages": get_messages(request)})
 
 
 def _nota_media(treinador):
